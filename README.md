@@ -1,5 +1,7 @@
 # uniprot-clinvar-sqlite
 
+<p align="center"><img src="docs/banner.png" alt="Project banner" width="100%"></p>
+
 [![CI](https://github.com/alba-pintado/uniprot-clinvar-sqlite/actions/workflows/ci.yml/badge.svg)](https://github.com/alba-pintado/uniprot-clinvar-sqlite/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.10%20|%203.13-EC6C97)
 ![SQLite](https://img.shields.io/badge/SQLite-3-7A2048)
