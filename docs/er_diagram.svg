@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1190 520" width="1190" height="520" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#EC6C97"/></marker></defs>
+<rect width="1190" height="520" rx="18" fill="#FFF9FB" stroke="#F3BBCF"/>
+<text x="24" y="30" font-size="18" font-weight="700" fill="#7A2048">uniprot-clinvar-sqlite · entity-relationship diagram</text>
+<line x1="330" y1="155" x2="270" y2="149" stroke="#EC6C97" stroke-width="2.2" marker-end="url(#a)"/>
+<text x="306" y="146" font-size="12" fill="#7A2048">1 : 1</text>
+<line x1="640" y1="129" x2="560" y2="145" stroke="#EC6C97" stroke-width="2.2" marker-end="url(#a)"/>
+<text x="606" y="131" font-size="12" fill="#7A2048">N : 1</text>
+<line x1="659" y1="250" x2="560" y2="212" stroke="#EC6C97" stroke-width="2.2" marker-end="url(#a)"/>
+<text x="616" y="225" font-size="12" fill="#7A2048">N : 1</text>
+<line x1="870" y1="291" x2="936" y2="293" stroke="#EC6C97" stroke-width="2.2" marker-end="url(#a)"/>
+<text x="884" y="282" font-size="12" fill="#7A2048">N : 1</text>
+<line x1="155" y1="300" x2="155" y2="184" stroke="#EC6C97" stroke-width="2.2" marker-end="url(#a)"/>
+<text x="161" y="236" font-size="12" fill="#7A2048">N : 1</text>
+<rect x="40" y="90" width="230" height="94" rx="10" fill="#fff" stroke="#EC6C97" stroke-width="2"/>
+<rect x="40" y="90" width="230" height="28" rx="10" fill="#FCE4EC" stroke="#EC6C97" stroke-width="2"/>
+<text x="52" y="109" font-size="14" font-weight="700" fill="#7A2048">gene</text>
+<text x="52" y="138" font-size="12" fill="#3b2a33">gene_id  PK</text>
+<text x="52" y="158" font-size="12" fill="#3b2a33">symbol  UNIQUE</text>
+<text x="52" y="178" font-size="12" fill="#3b2a33">panel_role  CHECK</text>
+<rect x="330" y="90" width="230" height="154" rx="10" fill="#fff" stroke="#EC6C97" stroke-width="2"/>
+<rect x="330" y="90" width="230" height="28" rx="10" fill="#FCE4EC" stroke="#EC6C97" stroke-width="2"/>
+<text x="342" y="109" font-size="14" font-weight="700" fill="#7A2048">protein</text>
+<text x="342" y="138" font-size="12" fill="#3b2a33">accession  PK</text>
+<text x="342" y="158" font-size="12" fill="#3b2a33">gene_id  FK · UNIQUE</text>
+<text x="342" y="178" font-size="12" fill="#3b2a33">entry_name</text>
+<text x="342" y="198" font-size="12" fill="#3b2a33">protein_name</text>
+<text x="342" y="218" font-size="12" fill="#3b2a33">length  CHECK &gt; 0</text>
+<text x="342" y="238" font-size="12" fill="#3b2a33">function</text>
+<rect x="640" y="40" width="230" height="134" rx="10" fill="#fff" stroke="#EC6C97" stroke-width="2"/>
+<rect x="640" y="40" width="230" height="28" rx="10" fill="#FCE4EC" stroke="#EC6C97" stroke-width="2"/>
+<text x="652" y="59" font-size="14" font-weight="700" fill="#7A2048">domain</text>
+<text x="652" y="88" font-size="12" fill="#3b2a33">domain_id  PK</text>
+<text x="652" y="108" font-size="12" fill="#3b2a33">accession  FK</text>
+<text x="652" y="128" font-size="12" fill="#3b2a33">feature_type</text>
+<text x="652" y="148" font-size="12" fill="#3b2a33">description</text>
+<text x="652" y="168" font-size="12" fill="#3b2a33">start_pos · end_pos  CHECK</text>
+<rect x="640" y="250" width="230" height="74" rx="10" fill="#fff" stroke="#EC6C97" stroke-width="2"/>
+<rect x="640" y="250" width="230" height="28" rx="10" fill="#FCE4EC" stroke="#EC6C97" stroke-width="2"/>
+<text x="652" y="269" font-size="14" font-weight="700" fill="#7A2048">protein_go</text>
+<text x="652" y="298" font-size="12" fill="#3b2a33">accession  PK, FK</text>
+<text x="652" y="318" font-size="12" fill="#3b2a33">go_id  PK, FK</text>
+<rect x="940" y="250" width="230" height="94" rx="10" fill="#fff" stroke="#EC6C97" stroke-width="2"/>
+<rect x="940" y="250" width="230" height="28" rx="10" fill="#FCE4EC" stroke="#EC6C97" stroke-width="2"/>
+<text x="952" y="269" font-size="14" font-weight="700" fill="#7A2048">go_term</text>
+<text x="952" y="298" font-size="12" fill="#3b2a33">go_id  PK</text>
+<text x="952" y="318" font-size="12" fill="#3b2a33">aspect  CHECK P/F/C</text>
+<text x="952" y="338" font-size="12" fill="#3b2a33">name</text>
+<rect x="40" y="300" width="230" height="174" rx="10" fill="#fff" stroke="#EC6C97" stroke-width="2"/>
+<rect x="40" y="300" width="230" height="28" rx="10" fill="#FCE4EC" stroke="#EC6C97" stroke-width="2"/>
+<text x="52" y="319" font-size="14" font-weight="700" fill="#7A2048">variant</text>
+<text x="52" y="348" font-size="12" fill="#3b2a33">variation_id  PK (ClinVar)</text>
+<text x="52" y="368" font-size="12" fill="#3b2a33">gene_id  FK</text>
+<text x="52" y="388" font-size="12" fill="#3b2a33">name (HGVS)</text>
+<text x="52" y="408" font-size="12" fill="#3b2a33">consequence · protein_pos</text>
+<text x="52" y="428" font-size="12" fill="#3b2a33">significance · sig_class</text>
+<text x="52" y="448" font-size="12" fill="#3b2a33">review_status · stars</text>
+<text x="52" y="468" font-size="12" fill="#3b2a33">chrom · pos_grch38</text>
+<text x="330" y="470" font-size="12" fill="#7A2048">view <tspan font-weight="700">variant_in_domain</tspan>: variant ⋈ gene ⋈ protein ⋈ domain where protein_pos BETWEEN start_pos AND end_pos</text>
+</svg>

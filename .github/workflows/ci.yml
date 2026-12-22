@@ -1,0 +1,44 @@
+name: CI
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 6 1 * *"        # monthly rebuild with the latest ClinVar release
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.10", "3.13"]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install -e ".[dev]"
+      - run: ruff check src tests
+      - run: pytest -v
+  build-database:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: pip install -e .
+      - name: Build the database from UniProt + ClinVar
+        run: panel-db-build --db results/panel.db
+      - name: Run the analytical queries
+        run: |
+          panel-db-report --db results/panel.db
+          head -40 results/report.md
+      - uses: actions/upload-artifact@v5
+        with:
+          name: panel-db
+          path: |
+            results/panel.db
+            results/report.md
+            results/tables/
+            results/classification_by_gene.png
